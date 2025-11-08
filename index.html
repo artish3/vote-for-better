@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VoB — Vote for Better</title>
+
+  <!-- Meta: SEO -->
+  <meta name="title" content="VoB — Vote for Better">
+  <meta name="description" content="VoB (Vote for Better) transforms the 5-year election cycle into real-time public feedback — a platform for citizens to express their opinions on governance every day.">
+  <meta name="keywords" content="VoB, Vote for Better, public opinion, civic tech, democracy, feedback, governance, citizen engagement, India, social initiative">
+  <meta name="author" content="Akhil Ratheesh">
+
+  <!-- Meta: Open Graph -->
+  <meta property="og:title" content="VoB — Vote for Better">
+  <meta property="og:description" content="People’s Pulse on Governance.">
+  <meta property="og:image" content="og-image.png">
+  <meta property="og:url" content="https://<your-username>.github.io/vote-for-better/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <style>
+    :root {
+      --bg-light: #f8fafc;
+      --text-light: #0f172a;
+      --bg-dark: #0f172a;
+      --text-dark: #f8fafc;
+      --accent: #38bdf8;
+      --transition: 0.6s ease;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-light);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    body.dark {
+      background-color: var(--bg-dark);
+      color: var(--text-dark);
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    p {
+      font-size: 1.2rem;
+      font-style: italic;
+      margin-top: 0.5rem;
+      opacity: 0.9;
+    }
+
+    .toggle {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1.7rem;
+      color: inherit;
+      transition: transform 0.6s ease;
+    }
+
+    .toggle.spin {
+      transform: rotate(360deg);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 1.5rem;
+      font-size: 0.9rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <button class="toggle" id="themeToggle">☀️</button>
+
+  <main>
+    <h1>VoB</h1>
+    <p>People’s Pulse on Governance</p>
+  </main>
+
+  <footer>
+    © 2025 VoB — Vote for Better
+  </footer>
+
+  <script>
+    const toggle = document.getElementById('themeToggle');
+    const body = document.body;
+    const userPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (userPrefersDark) {
+      body.classList.add('dark');
+      toggle.textContent = '🌙';
+    }
+
+    toggle.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      toggle.classList.add('spin');
+
+      setTimeout(() => toggle.classList.remove('spin'), 600);
+
+      if (body.classList.contains('dark')) {
+        toggle.textContent = '🌙';
+      } else {
+        toggle.textContent = '☀️';
+      }
+    });
+  </script>
+</body>
+</html>
